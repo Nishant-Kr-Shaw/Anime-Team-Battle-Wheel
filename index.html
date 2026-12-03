@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anime Team Battle Wheel</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header><h1>Anime Team Battle Wheel</h1></header>
+<section id="lobby" class="lob">
+<div class="card"><h2>Play online</h2><p class="how" id="lstat" aria-live="polite">Connecting…</p>
+<div id="lmain"><label for="myname">Your name</label><input id="myname" maxlength="12" autocomplete="off" placeholder="Name">
+<button class="btn" id="create">Create 3-player room</button>
+<div class="or">or join a friend’s room</div>
+<label for="code">Room code</label><input id="code" maxlength="6" autocomplete="off" placeholder="e.g. K7M2Q" style="text-transform:uppercase">
+<button class="btn alt" id="join">Join room</button></div>
+<div id="wait" hidden><div class="rcode" id="rc"></div><ul id="seats"></ul><p class="how" id="wmsg"></p>
+<button class="btn" id="start" hidden>Start game</button><button class="btn alt" id="cancel">Leave room</button></div></div>
+<div class="card"><h2>Same device</h2><p class="how">Pass one phone around. Names can be edited in the table.</p><button class="btn alt" id="local">Play on this device</button></div>
+</section>
+<div id="game" hidden>
+<div class="stage">
+<div class="turn" id="turn" aria-live="polite"></div>
+<div class="wheelwrap">
+<div class="pointer"></div>
+<canvas id="c" width="1120" height="1120" role="img" aria-label="Wheel of 30 anime characters and 6 action cards"></canvas>
+<button class="hub" id="spin">SPIN</button>
+</div>
+<div class="result" id="res" aria-live="polite"></div>
+<button class="next" id="next" hidden></button>
+</div>
+
+<section class="hist"><div class="box" id="board"></div></section>
+<details class="dt"><summary>How to play and action cards</summary><p class="how">Online: one player creates a room and shares the 5-letter code; the others join with their name and the code. Each spin gives a character; place it in a category without seeing its value, then the value is revealed. The highest total in a category wins it; the most categories wins the round. Abilities is the average of a character’s four stats.</p><div class="rg" id="rules"></div></details>
+<details class="dt"><summary>Round scores</summary><div class="box" id="hist"></div></details>
+<button class="reset" id="reset">Reset everything</button><button class="reset" id="leave">Leave game</button>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+</body>
+</html>
